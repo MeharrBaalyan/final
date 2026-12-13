@@ -67,7 +67,7 @@ h1{font:900 clamp(2.2rem,7vw,3.4rem) "Trebuchet MS",sans-serif;letter-spacing:-.
 .tools button:hover{background:#ffe0eb}
 .tools button[aria-pressed="true"]{background:var(--accent);color:var(--ink)}
 .printer{width:300px;max-width:100%}
-.pinnote{width:max-content;margin:0 auto 10px;background:#ffd95a;color:#4a3b00;padding:6px 12px;border-radius:3px;transform:rotate(-2deg);box-shadow:0 3px 8px rgba(0,0,0,.2);font-size:12px}
+.pinnote{width:max-content;margin:0 auto 10px;background:#ffd95a;color:#4a3b00;padding:6px 12px;border-radius:3px;transform:rotate(-3deg);box-shadow:0 3px 8px rgba(0,0,0,.2);font-size:12px}
 .pinnote b{font-size:18px;letter-spacing:.25em;margin-left:6px}
 .deck{position:relative;padding-top:78px}
 .card{position:absolute;top:0;left:50%;margin-left:-80px;width:160px;height:96px;border-radius:12px;padding:10px 12px;color:#fff;background:#2f6fed;box-shadow:0 5px 0 #1b47b3;cursor:pointer;z-index:1;transition:transform .7s cubic-bezier(.5,0,.3,1);display:flex;flex-direction:column;justify-content:space-between}
