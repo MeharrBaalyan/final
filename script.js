@@ -3,8 +3,8 @@
  2. When a new receipt appears the previous one is torn away.
  3. Store sets branding, typeface and paper; the printer slot never changes.
  4. Spending only goes up: every receipt carries a DAY TO DATE line, the ledger adds up what the day has cost.
- 5. Awake counts from 7:00 AM; the balance starts at $150 and can run out. */
-var ALLOW=150, WAKE=420;
+ 5. Awake counts from 7:00 AM; the balance starts at $200 and can run out. */
+var ALLOW=200, WAKE=420;
 var R=[
 {m:492,cls:'r-sbux',tax:.0775,pay:'VISA ****4242',pol:'Returns within 30 days with receipt.',
  head:'<div class="logo">★</div><b class="name">STARBUCKS</b><div>Store #18234 · San Diego, CA</div>',
