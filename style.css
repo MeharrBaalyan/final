@@ -1,30 +1,107 @@
+/* ---------- palette: cream, ink, pink (machine), blue (card), gold, mint (go) ---------- */
 :root{
-  --bg:#f7f1e8; --ink:#241f2e; --card:#fffdf9; --line:#e2d8c8; --accent:#ef6f9b; color-scheme:light;
-  box-sizing:border-box;
-  padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+  --cream:#fbf4ec; --surface:#fffdf9; --line:#e6d8c8;
+  --ink:#1f1b3a;
+  --pink:#f2709c; --pink-d:#c9477a; --pink-t:#fde2ec;
+  --blue:#3d5af1;
+  --gold:#f5b942;
+  --mint:#2fa37a; --mint-d:#1d7556; --mint-t:#d7f2e5;
+  color-scheme:light;
 }
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:"Courier New",ui-monospace,monospace;min-height:100%}
-main{max-width:1120px;margin:0 auto;padding:1rem 1rem 1.5rem}
-h1{font-family:Georgia,serif;font-weight:400;font-size:clamp(2rem,6vw,3rem);margin:0}
-.sub{margin:.3rem 0 1.5rem;opacity:.7;max-width:46ch;font-size:.9rem}
-.grid{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:2rem;align-items:start}
-@media(max-width:680px){.grid{grid-template-columns:1fr;justify-items:center}}
-.printer{width:300px;max-width:100%}
-.slot{height:22px;border-radius:12px 12px 4px 4px;background:#8d8a86;box-shadow:0 3px 0 #2c2a28}
-.stage{position:relative;overflow:hidden;padding:0 8px 14px;min-height:140px}
-.receipt{position:relative;width:100%;background:var(--paper);color:#1d1b19;padding:16px 16px 18px;font-size:12px;line-height:1.45;box-shadow:0 2px 10px rgba(0,0,0,.18)}
+html,body{height:100%}
+body{margin:0;background:var(--cream);color:var(--ink);font-family:"Trebuchet MS",ui-rounded,system-ui,sans-serif}
+
+/* ---------- layout: three columns that fill the whole window ---------- */
+.app{
+  display:grid;
+  grid-template-columns:minmax(300px,1fr) minmax(360px,.85fr) minmax(300px,1fr);
+  gap:22px;
+  height:100vh;height:100dvh;
+  padding:22px;
+  padding-top:max(22px,env(safe-area-inset-top));
+  padding-bottom:max(22px,env(safe-area-inset-bottom));
+}
+.info,.plan-col{display:flex;flex-direction:column;gap:16px;min-height:0;overflow:auto;padding:2px 10px 10px 2px}
+.info .tools{margin-top:auto}
+.plan-col .hint{margin-top:auto}
+.center{
+  position:relative;min-height:0;
+  display:flex;justify-content:center;align-items:flex-start;
+  background:var(--pink-t);border:3px solid var(--ink);border-radius:28px;box-shadow:6px 6px 0 var(--ink);
+}
+
+/* ---------- left column ---------- */
+h1{margin:0;font:900 clamp(2.4rem,4.2vw,4.4rem)/1 "Trebuchet MS",sans-serif;letter-spacing:-.03em}
+h1 .dot{color:var(--pink)}
+.sub{margin:.8rem 0 0;max-width:44ch;font-size:.95rem;line-height:1.45;opacity:.8}
+.pinnote{align-self:flex-start;background:var(--gold);color:var(--ink);border:2px solid var(--ink);border-radius:6px;padding:8px 14px;font-size:.8rem;font-weight:700;transform:rotate(-2deg);box-shadow:4px 4px 0 var(--ink)}
+.pinnote b{font-size:1.2rem;letter-spacing:.25em;margin-left:8px}
+.cap{margin:0 0 .6rem;font-size:.75rem;letter-spacing:.2em;font-weight:800;opacity:.65}
+.ledger,.plan-card{background:var(--surface);border:3px solid var(--ink);border-radius:18px;box-shadow:6px 6px 0 var(--ink);padding:1rem 1.2rem}
+.led{display:flex;justify-content:space-between;align-items:baseline;gap:1rem;padding:.5rem 0;border-top:2px dotted var(--line)}
+.led:first-of-type{border-top:0}
+.led span{font-size:.72rem;letter-spacing:.14em;opacity:.7}
+.led b{font-size:1.3rem;font-weight:800;text-align:right;font-variant-numeric:tabular-nums}
+.led:last-of-type{border-top:3px solid var(--ink);margin-top:.2rem}
+.led:last-of-type b{font-size:1.6rem}
+.over{color:#d62839}
+.tools{display:flex;flex-wrap:wrap;gap:.45rem;align-items:center;font:13px system-ui,sans-serif}
+.clock{flex:1 1 100%;font-size:.8rem;font-weight:700;opacity:.7}
+.tools button{font:inherit;font-weight:700;color:var(--ink);background:var(--surface);border:2px solid var(--ink);border-radius:99px;padding:.45rem .85rem;cursor:pointer}
+.tools button:hover{background:var(--pink-t)}
+.tools button[aria-pressed="true"]{background:var(--pink)}
+.tools input[type=range]{flex:1 1 100%;margin-top:.4rem;accent-color:var(--pink)}
+
+/* ---------- right column ---------- */
+.plan{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.plan li{display:grid;grid-template-columns:auto 1fr auto;gap:2px 12px;align-items:center;padding:10px 12px;border:2px solid var(--ink);border-radius:12px;background:var(--surface)}
+.plan .t{font-size:.7rem;letter-spacing:.12em;font-weight:700}
+.plan .n{font-weight:800;letter-spacing:.04em}
+.plan .a{font:700 .95rem "Courier New",ui-monospace,monospace}
+.plan .s{grid-column:1 / -1;font-size:.68rem;letter-spacing:.14em;font-weight:700;opacity:.65}
+.plan li.paid{background:var(--mint-t);border-color:var(--mint-d)}
+.plan li.paid .s{color:var(--mint-d);opacity:1}
+.plan li.due{background:var(--pink);box-shadow:4px 4px 0 var(--ink)}
+.plan li.due .s{opacity:1}
+.plan li.missed{border-style:dashed;background:var(--cream)}
+.plan li.next{border-style:dashed;opacity:.55}
+.hint{margin:0;min-height:1.2em;font-size:.82rem;font-weight:700;opacity:.7}
+
+/* ---------- machine ---------- */
+.printer{width:300px;flex:none}
+.deck{position:relative;padding-top:78px}
+.card{position:absolute;top:0;left:50%;margin-left:-80px;width:160px;height:96px;border-radius:12px;border:3px solid var(--ink);padding:8px 10px;color:#fff;background:var(--blue);box-shadow:0 4px 0 var(--ink);cursor:pointer;z-index:1;transition:transform .7s cubic-bezier(.5,0,.3,1);display:flex;flex-direction:column;justify-content:space-between}
+.card.in{transform:translateY(68px)}
+.card.ask{animation:glow 1.4s ease-in-out infinite}
+@keyframes glow{50%{box-shadow:0 0 0 6px var(--pink),0 4px 0 var(--ink)}}
+.chip{width:28px;height:20px;border-radius:4px;border:2px solid var(--ink);background:var(--gold)}
+.card small{font-size:9px;letter-spacing:.06em}
+.machine{position:relative;z-index:2;border:3px solid var(--ink);border-radius:30px 30px 20px 20px;padding:14px 16px 24px;background:var(--pink);box-shadow:0 10px 0 0 var(--pink-d),0 13px 0 0 var(--ink)}
+.machine::before{content:"";position:absolute;left:50%;top:-7px;width:110px;margin-left:-55px;height:9px;border-radius:5px;background:var(--ink)}
+.mhead{display:flex;justify-content:space-between;font:900 13px "Trebuchet MS",sans-serif;letter-spacing:.2em;color:var(--ink);margin-bottom:8px}
+.lcd{background:var(--mint-t);border:3px solid var(--ink);border-radius:10px;padding:8px 10px;min-height:76px;color:var(--ink);font-weight:700;box-shadow:inset 0 3px 0 rgba(31,27,58,.12)}
+.lcd.warn{background:#ffd9db}
+#l1,#l3{font-size:11px;letter-spacing:.15em}#l2{font-size:22px;margin:4px 0}
+.blink{animation:bl 1s steps(2) infinite}@keyframes bl{50%{opacity:.25}}
+.keys{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}
+.keys button{font:800 18px "Trebuchet MS",sans-serif;height:36px;border:2px solid var(--ink);border-radius:12px;cursor:pointer;color:var(--ink);background:var(--cream);box-shadow:0 3px 0 var(--ink)}
+.keys button:active{transform:translateY(3px);box-shadow:0 0 0 var(--ink)}
+.keys button[data-k="✓"]{background:var(--mint);color:#fff}
+.mslot{position:absolute;left:8px;right:8px;bottom:-14px;height:12px;border-radius:6px;background:var(--ink);z-index:3}
+.shake{animation:sh .4s}@keyframes sh{20%{transform:translateX(-8px)}40%{transform:translateX(8px)}60%{transform:translateX(-6px)}80%{transform:translateX(6px)}}
+.cf{position:absolute;left:50%;top:60%;width:8px;height:12px;border-radius:2px;pointer-events:none;z-index:6}
+
+/* ---------- receipts (each store keeps its own look) ---------- */
+.stage{position:relative;overflow:hidden;padding:0 8px 14px}
+.receipt{position:relative;width:100%;background:var(--paper);color:#1d1b19;padding:16px 16px 18px;font-family:"Courier New",ui-monospace,monospace;font-size:12px;line-height:1.45;box-shadow:0 2px 10px rgba(0,0,0,.18);cursor:pointer}
 .receipt::after{content:"";position:absolute;left:0;right:0;bottom:-10px;height:10px;
   background:linear-gradient(135deg,var(--paper) 25%,transparent 25%) -6px 0/12px 12px,linear-gradient(225deg,var(--paper) 25%,transparent 25%) -6px 0/12px 12px}
 .print{animation:out 3.4s steps(56,end) both}
 @keyframes out{from{transform:translateY(-102%)}to{transform:none}}
 .tear{animation:tear .65s ease-in both}
 @keyframes tear{to{transform:translate(30px,90px) rotate(7deg);opacity:0}}
-body{overflow-x:hidden}
-.receipt:not(.r-idle){cursor:pointer}
-.shard::after{display:none}
 .gone{padding:24px 8px;text-align:center;font-size:.85rem;opacity:.65}
-.hint{font-size:.75rem;opacity:.55;margin:.2rem 0 0;text-align:center}
 .hd{text-align:center;margin-bottom:10px}
 .row{display:flex;justify-content:space-between;gap:10px}
 .row span:first-child{overflow-wrap:anywhere}
@@ -33,7 +110,6 @@ hr{border:0;border-top:1px dashed #1d1b19;opacity:.5;margin:8px 0}
 .bar{height:34px;margin:12px 0 6px;background:repeating-linear-gradient(90deg,#111 0 2px,transparent 2px 4px,#111 4px 5px,transparent 5px 8px,#111 8px 11px,transparent 11px 12px)}
 .fine{text-align:center;font-size:10px;opacity:.75}
 .dtd{margin-top:8px;padding:5px 0;border-top:2px solid #1d1b19;border-bottom:2px solid #1d1b19;font-weight:700}
-/* Five stores, five voices */
 .r-sbux{--paper:#f6f4ee}
 .r-sbux .logo{width:46px;height:46px;line-height:46px;border-radius:50%;background:#00704a;color:#fff;font-size:22px;margin:0 auto 6px}
 .r-sbux .name{letter-spacing:.25em;color:#00704a;font-size:15px}
@@ -45,60 +121,11 @@ hr{border:0;border-top:1px dashed #1d1b19;opacity:.5;margin:8px 0}
 .r-mkt .name{font:800 20px Arial,sans-serif;color:#2e7d32;letter-spacing:-.02em;text-align:left}
 .r-ice{--paper:#f1e6c8;font-weight:700;font-size:12.5px}
 .r-ice .name{font:900 19px Arial,sans-serif;letter-spacing:.12em;border-bottom:3px double #1d1b19;padding-bottom:6px}
-.r-idle{--paper:#ece8e1;text-align:center;opacity:.8;padding:28px 16px}
-.ledger{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:1rem 1.2rem}
-.ledger h2{font-size:.8rem;letter-spacing:.2em;margin:0 0 .6rem;opacity:.6;font-weight:400}
-.led{display:flex;justify-content:space-between;gap:1rem;padding:.7rem 0;border-top:1px dashed var(--line);align-items:baseline}
-.led:first-of-type{border-top:0}
-.led span{font-size:.72rem;letter-spacing:.14em;opacity:.7}
-.led b{font-size:1.4rem;font-weight:700;text-align:right}
-.over{color:#d62839}
-.tools{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:1.2rem;font:13px system-ui,sans-serif;align-items:center}
-.tools button{font:inherit;color:var(--ink);background:transparent;border:1px solid currentColor;border-radius:99px;padding:.45rem .8rem;opacity:.75;cursor:pointer}
-.tools button:hover,.tools button[aria-pressed="true"]{opacity:1;background:color-mix(in srgb,var(--ink) 14%,transparent)}
-.tools input[type=range]{flex:1 1 100%;margin-top:.4rem;accent-color:var(--accent)}
-.clock{flex:1 1 100%;font-size:.8rem;opacity:.65}
-/* playful card-machine skin */
-/* one saturated object (the machine), one accent, everything else neutral */
-body{font-family:"Trebuchet MS",ui-rounded,sans-serif}
-h1{font:900 clamp(2.2rem,7vw,3.4rem) "Trebuchet MS",sans-serif;letter-spacing:-.02em}
-.ledger{border:2px solid var(--ink);border-radius:14px;box-shadow:5px 5px 0 var(--accent)}
-.tools button{background:var(--card);border:2px solid var(--ink);opacity:1;font-weight:600}
-.tools button:hover{background:#ffe0eb}
-.tools button[aria-pressed="true"]{background:var(--accent);color:var(--ink)}
-.printer{width:300px;max-width:100%}
-.pinnote{width:max-content;margin:0 auto 10px;background:#ffd95a;color:#4a3b00;padding:6px 12px;border-radius:3px;transform:rotate(-3deg);box-shadow:0 3px 8px rgba(0,0,0,.2);font-size:12px}
-.pinnote b{font-size:18px;letter-spacing:.25em;margin-left:6px}
-.deck{position:relative;padding-top:78px}
-.card{position:absolute;top:0;left:50%;margin-left:-80px;width:160px;height:96px;border-radius:12px;padding:10px 12px;color:#fff;background:#2f6fed;box-shadow:0 5px 0 #1b47b3;cursor:pointer;z-index:1;transition:transform .7s cubic-bezier(.5,0,.3,1);display:flex;flex-direction:column;justify-content:space-between}
-.card.in{transform:translateY(68px)}
-.card.ask{animation:glow 1.4s ease-in-out infinite}
-@keyframes glow{50%{box-shadow:0 0 0 6px var(--accent),0 5px 0 #1b47b3}}
-.chip{width:28px;height:20px;border-radius:4px;background:#e8b931}
-.card small{font-size:9px;letter-spacing:.06em}
-.machine{position:relative;z-index:2;border-radius:30px 30px 20px 20px;padding:14px 16px 24px;background:#ef6f9b;box-shadow:0 10px 0 #c24b78}
-.machine::before{content:"";position:absolute;left:50%;top:-4px;width:110px;margin-left:-55px;height:9px;border-radius:5px;background:#3a1a2a}
-.mhead{display:flex;justify-content:space-between;font:900 13px "Trebuchet MS",sans-serif;letter-spacing:.2em;color:#241f2e;margin-bottom:8px}
-.lcd{background:#c4f0b0;border:4px solid #2b8a5e;border-radius:10px;padding:8px 10px;min-height:76px;color:#12301f;font-weight:700;box-shadow:inset 0 3px 8px rgba(0,0,0,.25)}
-.lcd.warn{background:#ffc9c9;border-color:#c92a2a}
-#l1,#l3{font-size:11px;letter-spacing:.15em}#l2{font-size:22px;margin:4px 0}
-.blink{animation:bl 1s steps(2) infinite}@keyframes bl{50%{opacity:.25}}
-.keys{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}
-.keys button{font:800 18px "Trebuchet MS",sans-serif;height:36px;border:0;border-radius:12px;cursor:pointer;color:#2a2420;background:#fbf3ea;box-shadow:0 4px 0 #9c3560}
-.keys button:active{transform:translateY(3px);box-shadow:0 1px 0 #9c3560}
-.keys button[data-k="✓"]{background:#2b8a5e;color:#fff;box-shadow:0 4px 0 #1d6444}
-.keys button[data-k="✓"]:active{box-shadow:0 1px 0 #1d6444}
-.mslot{position:absolute;left:8px;right:8px;bottom:-9px;height:12px;border-radius:6px;background:#3a1a2a;z-index:3}
-.shake{animation:sh .4s}@keyframes sh{20%{transform:translateX(-8px)}40%{transform:translateX(8px)}60%{transform:translateX(-6px)}80%{transform:translateX(6px)}}
-.cf{position:absolute;left:50%;top:60%;width:8px;height:12px;border-radius:2px;pointer-events:none;z-index:6}
-/* one-screen layout: title, PIN and ledger on the left; the machine on the right with the receipt printing out of its slot */
-.grid{grid-template-columns:minmax(0,320px) 300px;justify-content:center;gap:2.5rem;align-items:start}
-.side{order:-1}
-h1{line-height:1.05}
-.sub{margin:.3rem 0 1rem}
-.side .pinnote{margin:0 0 16px}
-.led{padding:.45rem 0}.led b{font-size:1.25rem}
-.tools{margin-top:1rem}
-.printer{width:300px;max-width:100%}
-.stage{min-height:0;margin-top:0}
-@media(max-width:1060px){.grid{grid-template-columns:minmax(0,1fr);justify-items:center}.side{width:100%;max-width:520px}}
+
+/* ---------- small screens: stack the three columns ---------- */
+@media(max-width:1100px){
+  html,body{height:auto}
+  .app{display:flex;flex-direction:column;height:auto;gap:28px;padding:16px}
+  .info,.plan-col{overflow:visible;padding:0 8px 8px 0}
+  .center{padding:28px 0 44px}
+}
