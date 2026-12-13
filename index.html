@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>A Day, Itemized</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+<div class="grid">
+  <div class="printer">
+  <div class="deck" id="deck">
+    <div class="card" id="card" role="button" tabindex="0" aria-label="Insert card"><span class="chip"></span><small>•••• •••• •••• 4242</small></div>
+    <div class="machine" id="machine">
+      <div class="mhead"><span>POP-PAY</span><i>♥ ♥ ♥</i></div>
+      <div class="lcd" id="lcdbox" aria-live="polite"><div id="l1"></div><div id="l2"></div><div id="l3"></div></div>
+      <div class="keys" id="keys"></div>
+      <div class="mslot"></div>
+    </div>
+  </div>
+  <div class="stage" id="stage"></div>
+  <p class="hint" id="hint"></p>
+</div>
+  <div class="side">
+    <h1>A Day, Itemized<span style="color:var(--accent)">.</span></h1>
+    <p class="sub">A day measured in things bought. When a purchase comes due, pay at the card machine: insert the card, enter your PIN, and the receipt prints. The next one tears the last away.</p>
+    <div class="pinnote">Your PIN for today <b id="pin"></b></div>
+    <div class="ledger" aria-live="polite">
+      <h2>THE DAY SO FAR</h2>
+      <div class="led"><span>TIME OF PURCHASE</span><b id="lt">—</b></div>
+      <div class="led"><span>DAILY SPENDING</span><b id="ls">$0.00</b></div>
+      <div class="led"><span>ITEMS CONSUMED</span><b id="li">0</b></div>
+      <div class="led"><span>TOTAL HOURS AWAKE</span><b id="lh">0h 00m</b></div>
+      <div class="led"><span>BALANCE OF THE DAY</span><b id="lb">$150.00</b></div>
+    </div>
+    <div class="tools" id="tools">
+      <div class="clock" id="clock"></div>
+      <button data-m="492">8:12 AM</button><button data-m="760">12:40 PM</button><button data-m="930">3:30 PM</button><button data-m="1100">6:20 PM</button><button data-m="1365">10:45 PM</button>
+      <button data-m="now" aria-pressed="true">Live</button><button id="snd" aria-pressed="false">Sound: off</button>
+      <input type="range" id="scrub" min="0" max="1439" value="0" aria-label="Time of day">
+    </div>
+  </div>
+</div>
+</main>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="crm" x="-30%" y="-30%" width="160%" height="160%" color-interpolation-filters="sRGB"><feTurbulence type="fractalNoise" baseFrequency="0.014 0.022" numOctaves="3" seed="4" result="n"/><feDisplacementMap id="crD" in="SourceGraphic" in2="n" scale="0" xChannelSelector="R" yChannelSelector="G" result="d"/><feDiffuseLighting in="n" surfaceScale="8" diffuseConstant="1.05" lighting-color="#fff" result="l"><feDistantLight azimuth="235" elevation="50"/></feDiffuseLighting><feComposite id="crC" in="d" in2="l" operator="arithmetic" k1="0" k2="1" k3="0" k4="0"/></filter></svg>
+<script src="script.js"></script>
+</body>
+</html>
